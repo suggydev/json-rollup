@@ -1,0 +1,67 @@
+<svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#031b24"/>
+      <stop offset="0.5" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#12081f"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="120" y1="0" x2="780" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00E5FF"/>
+      <stop offset="0.5" stop-color="#2979FF"/>
+      <stop offset="1" stop-color="#7C4DFF"/>
+    </linearGradient>
+    <linearGradient id="line" x1="150" y1="0" x2="750" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#2979FF"/>
+      <stop offset="1" stop-color="#7C4DFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C4DFF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7C4DFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="1.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="280" rx="18" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="899" height="279" rx="17.5" stroke="url(#line)" stroke-opacity="0.6"/>
+
+  <circle cx="90" cy="70" r="160" fill="url(#glowA)"/>
+  <circle cx="820" cy="220" r="170" fill="url(#glowB)"/>
+
+  <!-- merge motif: two arrows into one -->
+  <g stroke="url(#logo)" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M45 40 L75 62"/>
+    <path d="M45 88 L75 66"/>
+    <path d="M75 64 L115 64"/>
+  </g>
+  <circle cx="45" cy="40" r="5" fill="#00E5FF"/>
+  <circle cx="45" cy="88" r="5" fill="#2979FF"/>
+  <circle cx="118" cy="64" r="6" fill="#7C4DFF"/>
+
+  <g stroke="url(#logo)" stroke-width="4" stroke-linecap="round" fill="none" transform="translate(900,0) scale(-1,1)">
+    <path d="M45 196 L75 218"/>
+    <path d="M45 244 L75 222"/>
+    <path d="M75 220 L115 220"/>
+  </g>
+  <circle cx="855" cy="196" r="5" fill="#00E5FF"/>
+  <circle cx="855" cy="244" r="5" fill="#2979FF"/>
+  <circle cx="782" cy="220" r="6" fill="#7C4DFF"/>
+
+  <text x="450" y="130" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"
+        font-size="72" font-weight="900" letter-spacing="4" fill="url(#logo)" filter="url(#soft)">json-rollup</text>
+
+  <text x="450" y="172" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"
+        font-size="19" font-weight="700" letter-spacing="5" fill="#00E5FF">MERGE THOUSANDS OF JSON FILES IN MILLISECONDS</text>
+
+  <rect x="270" y="192" width="360" height="2" fill="url(#line)"/>
+
+  <text x="450" y="228" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"
+        font-size="15" letter-spacing="2" fill="#8b949e">parallel · deep-merge · conflict resolution · single binary</text>
+</svg>

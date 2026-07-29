@@ -1,0 +1,6 @@
+{
+  "tags": ["c"],
+  "limits": { "burst": 20 },
+  "debug": false,
+  "owner": "suggy"
+}

@@ -1,6 +1,6 @@
 /target
 **/*.rs.bk
-Cargo.lock
+# Cargo.lock is committed (binary crate best practice)
 *.log
 test_data/
 .DS_Store

@@ -1,54 +1,83 @@
-# json-rollup
+<a id="top"></a>
+<div align="center">
 
-Merge thousands of JSON files in milliseconds.
+<img src="assets/banner.svg" alt="json-rollup" width="900"/>
 
-[![Demo GIF](https://via.placeholder.com/800x400?text=GIF+showing+json-rollup+in+action)]
+[![Rust](https://img.shields.io/badge/Rust-1.70%2B-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://rustlang.org)
+[![CI](https://img.shields.io/github/actions/workflow/status/suggydev/json-rollup/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/suggydev/json-rollup/actions)
+[![License](https://img.shields.io/badge/License-MIT-7C4DFF?style=for-the-badge)](LICENSE)
+[![Tests](https://img.shields.io/badge/Unit%20tests-8-00E5FF?style=for-the-badge)](src)
+
+**Merge thousands of JSON files in milliseconds — parallel, order-preserving, conflict-aware.**
+
+</div>
+
+---
+
+## Features
+
+| | |
+|---|---|
+| ⚡ **Parallel pipeline** | Files are read and parsed in parallel with `rayon` |
+| 🧠 **Auto-schema detection** | Objects → deep merge, arrays → concat, mixed → helpful error |
+| 🥊 **Conflict resolution** | Ranked coercion (object > array > string > number > bool > null) or `--strict` |
+| 🔤 **Stable key order** | `IndexMap` preserves insertion order across merges |
+| 📦 **Single binary** | Zero runtime dependencies |
 
 ## Install
 
 ```bash
-cargo install json-rollup
+# straight from this repo
+cargo install --git https://github.com/suggydev/json-rollup
+
+# or from source
+git clone https://github.com/suggydev/json-rollup && cd json-rollup
+cargo build --release   # → target/release/json-rollup
 ```
 
 ## Usage
 
 ```bash
-# Merge all JSON files in a directory into one object
+# try it on the bundled examples
+json-rollup ./examples --out merged.json
+
+# deep-merge every .json in ./data (recursive)
 json-rollup ./data --out merged.json
 
-# Force array mode (concatenate all arrays)
-json-rollup ./data --array --out all.json
-
-# Force object mode (deep merge all objects)
+# force array concatenation / object deep-merge
+json-rollup ./data --array  --out all.json
 json-rollup ./data --object --out combined.json
 
-# Strict mode: fail on type conflicts instead of coercing
+# fail loudly on type conflicts instead of coercing
 json-rollup ./data --strict --out merged.json
-
-# Brew some coffee while you wait
-json-rollup ./data --coffee --out merged.json
 ```
 
-## Features
+`examples/users-1.json` + `examples/users-2.json` merge into:
 
-- **Parallel processing** — reads and parses files in parallel using `rayon`.
-- **Auto-schema detection** — automatically detects whether to merge as objects or arrays.
-- **Conflict resolution** — smart defaults: prefers objects > arrays > strings > numbers > bools > null.
-- **Insertion order preservation** — uses `IndexMap` to keep key order stable.
-- **Single binary** — zero runtime dependencies beyond the OS.
+```json
+{
+  "app": "rollup-demo",
+  "tags": ["a", "b", "c"],
+  "limits": { "rps": 100, "burst": 20 },
+  "debug": false,
+  "owner": "suggy"
+}
+```
 
 ## How it works
 
-1. Recursively walks directories and collects `.json` files.
-2. Parses every file in parallel with `serde_json`.
-3. If all roots are objects → deep merge (nested objects merge, arrays concatenate).
-4. If all roots are arrays → concatenate into one big array.
-5. If mixed → errors with a suggestion to use `--array` or `--object`.
+1. **Collect** — recursively walks input paths for `.json` files (`walkdir`).
+2. **Parse** — every file parsed in parallel (`rayon` + `serde_json`).
+3. **Infer** — all objects → deep merge; all arrays → concat; mixed → error with a hint.
+4. **Merge** — nested objects merge recursively, arrays concatenate, scalars: later wins; type conflicts resolve by rank or fail under `--strict`.
 
-## Contributing
+## Development
 
-Found a JSON that breaks the merger? Please send a PR with that file. I love pain.
+```bash
+cargo test    # 8 unit tests (merger, schema)
+cargo clippy  # lints
+```
 
 ## License
 
-MIT OR Apache-2.0
+MIT — see [LICENSE](LICENSE).

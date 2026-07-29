@@ -1,0 +1,6 @@
+{
+  "app": "rollup-demo",
+  "tags": ["a", "b"],
+  "limits": { "rps": 100 },
+  "debug": true
+}
